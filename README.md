@@ -11,7 +11,7 @@ Content:
 * TODO: merge adv1d python code
 
 
-## Installation instructions for OpenFOAM-12
+## Installation instructions for OpenFOAM-14
 
 ### System requirements
 
@@ -38,7 +38,7 @@ sudo apt install \
     xz-utils
 ```
 
-#### OpenSUSE-Leap 15.6
+#### OpenSUSE-Leap 16.0
 
 Install some required packages
 ```bash
@@ -68,7 +68,7 @@ sudo zypper install \
 
 No additional operation required.
 
-#### OpenSUSE-Leap 15.6
+#### OpenSUSE-Leap 16.0
 
 Select `openmpi` version
 ```bash
@@ -78,19 +78,27 @@ mpi-selector --set openmpi4
 It is required to **log out and log in again** to activate `mpi`.
 
 
-### Install `OpenFOAM-12`
+### Install `OpenFOAM-14`
 
 Set the installation location
 ```bash
 export OPENFOAM_ROOT=~/software/openfoam
 ```
 
-Clone the source files
+Download the source files
 ```bash
 mkdir -p $OPENFOAM_ROOT
 cd $OPENFOAM_ROOT
-git clone https://github.com/OpenFOAM/OpenFOAM-dev.git -b version-12
-git clone https://github.com/OpenFOAM/ThirdParty-dev.git -b version-12
+wget -O OpenFOAM-14.tar.gz https://dl.openfoam.org/source/14
+wget -O ThirdParty-14.tar.gz https://dl.openfoam.org/third-party/14
+```
+
+Unpack files and rename folders
+```bash
+tar xvf OpenFOAM-14.tar.gz
+mv OpenFOAM-14-version-14 OpenFOAM-14
+tar xvf ThirdParty-14.tar.gz
+mv ThirdParty-14-version-14 ThirdParty-14
 ```
 
 Disable `zoltan` and `paraview`
@@ -102,16 +110,16 @@ echo "export ParaView_TYPE=none" >> $HOME/.OpenFOAM/prefs.sh
 
 Compile third party software
 ```bash
-cd $OPENFOAM_ROOT/ThirdParty-dev
-source $OPENFOAM_ROOT/OpenFOAM-dev/etc/bashrc
-./Allwmake -j
+cd $OPENFOAM_ROOT/ThirdParty-14
+source $OPENFOAM_ROOT/OpenFOAM-14/etc/bashrc
+./Allwmake -q -j
 ```
 
 Compile OpenFOAM
 ```bash
-cd $OPENFOAM_ROOT/OpenFOAM-dev
-source $OPENFOAM_ROOT/OpenFOAM-dev/etc/bashrc
-./Allwmake -j
+cd $OPENFOAM_ROOT/OpenFOAM-14
+source $OPENFOAM_ROOT/OpenFOAM-14/etc/bashrc
+./Allwmake -q -j
 ```
 
 
@@ -132,7 +140,7 @@ foamRun
 
 ```bash
 export OPENFOAM_ROOT=~/software/openfoam
-source $OPENFOAM_ROOT/OpenFOAM-dev/etc/bashrc
+source $OPENFOAM_ROOT/OpenFOAM-14/etc/bashrc
 ```
 
 
@@ -143,7 +151,7 @@ Run this **once**
 cat <<EOF >> ~/.bashrc
 # configure openfoam
 export OPENFOAM_ROOT=~/software/openfoam
-source \$OPENFOAM_ROOT/OpenFOAM-dev/etc/bashrc
+source \$OPENFOAM_ROOT/OpenFOAM-14/etc/bashrc
 EOF
 ```
 
